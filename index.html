@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeetMinute.ai</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <div id="app" class="app-container">
+        <aside class="sidebar">
+            <nav>
+                <button class="nav-btn active" data-screen="home" title="Home">
+                    <!-- home icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 9L12 2L21 9V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 21V12H15V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button class="nav-btn" data-screen="history" title="History">
+                    <!-- history icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 3V10H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M21 21V14H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+            </nav>
+            <div class="bottom-nav">
+                <button id="theme-toggle" title="Toggle Theme">
+                    <!-- theme icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 3V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M4.22 4.22L5.64 5.64" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M18.36 18.36L19.78 19.78" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M1 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M21 12H23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M4.22 19.78L5.64 18.36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+                <button class="nav-btn" data-screen="settings" title="Settings">
+                    <!-- settings icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 15.5C13.6569 15.5 15 14.1569 15 12.5C15 10.8431 13.6569 9.5 12 9.5C10.3431 9.5 9 10.8431 9 12.5C9 14.1569 10.3431 15.5 12 15.5Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M19.4 15A1.65 1.65 0 0 0 20 13.5V10.5A1.65 1.65 0 0 0 19.4 9L17.55 8.15A1.65 1.65 0 0 0 16.4 6.75L16.05 4.85A1.65 1.65 0 0 0 14.5 4H9.5A1.65 1.65 0 0 0 7.95 4.85L7.6 6.75A1.65 1.65 0 0 0 6.45 8.15L4.6 9A1.65 1.65 0 0 0 4 10.5V13.5A1.65 1.65 0 0 0 4.6 15L6.45 15.85A1.65 1.65 0 0 0 7.6 17.25L7.95 19.15A1.65 1.65 0 0 0 9.5 20H14.5A1.65 1.65 0 0 0 16.05 19.15L16.4 17.25A1.65 1.65 0 0 0 17.55 15.85L19.4 15Z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+            </div>
+        </aside>
+        <main class="main-panel">
+            <!-- top tabs (only visible for certain screens) -->
+            <div class="top-tabs" id="flow-tabs">
+                <button class="tab active" data-step="record">Record & Upload</button>
+                <button class="tab" data-step="details">Meeting Details</button>
+                <button class="tab" data-step="generate">Generate & View</button>
+            </div>
+            <section id="home-screen" class="screen">
+                <div class="home-hero">
+                    <div class="hero-content">
+                        <h1>MeetMinute.ai</h1>
+                        <p class="subtitle">A smart AI meeting companion that turns conversations into transcripts and meeting minutes.</p>
+                        <p class="supporting">Upload recordings, add meeting details, generate organized minutes, and keep your meeting workflow simple.</p>
+                        <button id="start-btn" class="primary-btn">Start</button>
+                        <p class="disclaimer">AI-generated results may contain mistakes. Please review before sharing.</p>
+                    </div>
+                    <div class="hero-graphic">
+                        <!-- abstract or illustration placeholder -->
+                        <div class="graphic-placeholder"></div>
+                    </div>
+                </div>
+            </section>
+            <section id="history-screen" class="screen hidden">
+                <div id="history-content">
+                    <!-- populated by JS -->
+                </div>
+            </section>
+            <section id="record-screen" class="screen hidden">
+                <div class="card upload-record-card">
+                    <div class="upload-area">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M9 12L12 15L15 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M20 21H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <p>Upload a .wav file or any supported audio format</p>
+                        <input type="file" id="file-input" accept="audio/*" class="hidden">
+                        <button id="upload-btn" class="secondary-btn">Choose File</button>
+                    </div>
+                    <div class="record-area">
+                        <button id="record-btn" class="record-btn">
+                            <span class="dot"></span>
+                        </button>
+                        <p class="record-label">Record a meeting</p>
+                        <p id="timer">00:00</p>
+                    </div>
+                </div>
+                <button id="next-from-record" class="primary-btn next-btn">Next</button>
+            </section>
+            <section id="details-screen" class="screen hidden">
+                <div class="card details-card">
+                    <form id="details-form">
+                        <div class="form-group">
+                            <label for="meeting-title">Meeting Title</label>
+                            <input type="text" id="meeting-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="meeting-datetime">Date &amp; Time</label>
+                            <input type="datetime-local" id="meeting-datetime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="participants">Participants</label>
+                            <input type="text" id="participants">
+                        </div>
+                        <div class="form-group">
+                            <label for="location-type">Location Type</label>
+                            <select id="location-type">
+                                <option value="online">Online</option>
+                                <option value="physical">Physical</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="location-group">
+                            <label id="location-label" for="location">Meeting Link</label>
+                            <input type="text" id="location">
+                        </div>
+                        <div class="form-group">
+                            <label for="notes">Optional Notes</label>
+                            <textarea id="notes" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <button id="next-from-details" class="primary-btn next-btn">Next</button>
+            </section>
+            <section id="generate-screen" class="screen hidden">
+                <div class="card transcript-card">
+                    <div class="transcript-header">
+                        <h2>Transcript</h2>
+                        <button id="download-transcript" class="icon-btn" title="Download">
+                            <!-- download icon -->
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 5V19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M5 12L12 19L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="transcript-content" id="transcript-content">
+                        <p><strong>Speaker 1:</strong> Welcome everyone to the weekly meeting...</p>
+                        <p><strong>Speaker 2:</strong> Thanks, let's get started with the agenda...</p>
+                        <p><strong>Speaker 1:</strong> First item on the list is the product roadmap...</p>
+                        <p><strong>Speaker 3:</strong> I have a question about the timeline...</p>
+                        <p><strong>Speaker 2:</strong> Good point, we will discuss that soon...</p>
+                        <p><strong>Speaker 1:</strong> Moving on, the next topic is the marketing plan...</p>
+                    </div>
+                </div>
+                <button id="generate-btn" class="primary-btn generate-btn">Generate M.M</button>
+                <p class="supporting">Generate and download meeting minutes</p>
+            </section>
+            <section id="success-screen" class="screen hidden">
+                <div class="success-card">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+                        <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h2>Meeting Minute has been generated.</h2>
+                    <p>Your document is ready to review or download.</p>
+                    <div class="button-group">
+                        <button id="home-from-success" class="primary-btn">Home</button>
+                        <button id="another-from-success" class="secondary-btn">Another Meeting</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
